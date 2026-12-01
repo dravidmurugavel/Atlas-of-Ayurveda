@@ -27,7 +27,7 @@
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",
-    "jsdom": "31.0.0"
+    "jsdom": "31.0.1"
   },
   "homepage": "https://github.com/dravidmurugavel/atlas-of-ayurveda#readme",
   "repository": {
