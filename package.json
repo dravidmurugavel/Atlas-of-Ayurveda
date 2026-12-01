@@ -21,7 +21,7 @@
     "test:all": "npm test && npm run test:pipeline"
   },
   "dependencies": {
-    "chart.js": "4.4.4",
+    "chart.js": "4.6.2",
     "gsap": "3.12.5",
     "maplibre-gl": "4.7.1"
   },
