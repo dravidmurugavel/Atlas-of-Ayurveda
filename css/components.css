@@ -1,0 +1,639 @@
+/* ==========================================================================
+   Components
+   ========================================================================== */
+
+/* ---- Top bar --------------------------------------------------------- */
+
+.topbar {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  right: var(--space-4);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-top: 2px solid var(--c-bronze);
+  border-radius: var(--radius-lg) var(--radius-lg) var(--radius-md) var(--radius-md);
+  padding: var(--space-3) var(--space-5);
+  box-shadow: var(--shadow-soft);
+}
+.brand h1 { font-size: 1.22rem; margin: 0; white-space: nowrap; font-weight: 700; }
+.brand .eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-bronze);
+}
+
+.search-wrap {
+  flex: 1;
+  max-width: 420px;
+  position: relative;
+}
+.search-input {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: var(--space-3) var(--space-4) var(--space-3) 44px;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-soft);
+}
+.search-input::placeholder { color: var(--text-secondary); }
+.search-icon {
+  position: absolute; left: var(--space-4); top: 50%; transform: translateY(-50%);
+  width: 16px; height: 16px; color: var(--c-stone); pointer-events: none;
+}
+.search-icon svg { width: 100%; height: 100%; display: block; }
+.search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0; right: 0;
+  z-index: 30;
+  background: var(--bg-surface-raised);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lift);
+  max-height: 60vh;
+  overflow-y: auto;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity var(--dur-fast) var(--ease-atlas), transform var(--dur-fast) var(--ease-atlas), visibility 0s linear var(--dur-fast);
+}
+.search-results.open {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--dur-fast) var(--ease-atlas), transform var(--dur-fast) var(--ease-atlas);
+}
+.search-result-item {
+  display: block; width: 100%; text-align: left;
+  padding: var(--space-3) var(--space-4);
+  border: none; background: none; border-bottom: 1px solid var(--border-hairline);
+  color: var(--text-primary);
+}
+.search-result-item:last-child { border-bottom: none; }
+.search-result-item:hover, .search-result-item:focus-visible { background: var(--bg-canvas); }
+.search-result-item .rname { font-weight: 600; display: block; }
+.search-result-item .rmeta { font-size: 0.8rem; color: var(--text-secondary); }
+
+.icon-btn {
+  width: 42px; height: 42px; flex: none;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  color: var(--text-secondary);
+  transition: background var(--dur-fast) var(--ease-atlas), color var(--dur-fast) var(--ease-atlas), border-color var(--dur-fast) var(--ease-atlas);
+}
+.icon-btn:hover { background: var(--c-bronze); color: var(--c-ivory); border-color: var(--c-bronze); }
+.icon-btn svg { width: 17px; height: 17px; }
+
+/* ---- Filter bar -------------------------------------------------------- */
+
+.filterbar {
+  position: absolute;
+  top: 78px;
+  left: var(--space-4);
+  z-index: 19;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 165px;
+}
+
+.filter-group {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: var(--space-2) var(--space-3);
+}
+.filter-group h3 {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--c-label);
+  margin-bottom: 6px;
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-canvas);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px; /* was 3px 9px, ~24px total height now, meeting WCAG 2.2's 24x24 touch-target minimum */
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  text-align: left;
+  transition: all var(--dur-fast) var(--ease-atlas);
+}
+.chip .dot { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+.chip[aria-pressed="true"] {
+  background: var(--c-terracotta); color: var(--c-ivory); border-color: var(--c-terracotta);
+}
+.chip:hover { transform: translateY(-1px); border-color: var(--c-bronze); }
+
+.range-row { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); }
+.range-row input[type="range"] { flex: 1; accent-color: var(--c-bronze); }
+
+/* ---- Sidebar / regional explorer ---------------------------------------- */
+
+.sidebar {
+  position: absolute;
+  /* Pushed below the topbar row (search bar + filter/theme/reset/about
+     icons), rather than sharing its top:16px offset, so widening the panel
+     leftward can never slide its top-left corner under those icons, most
+     importantly the "about" info button that sits parallel to the search
+     bar. 78px matches the filterbar's own clearance below the same row. */
+  top: 78px;
+  right: 52px; /* shifted left from the edge, leaves a clear gap for MapLibre's Navigation control (zoom/compass) at bottom-right */
+  /* Leaves a strip below the panel for the static .map-attribution credit
+     (and clear of the zoom controls, which the 52px right gap handles). */
+  bottom: 40px;
+  width: var(--sidebar-width);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  pointer-events: none;
+  min-height: 0; /* allow the flex column's children to actually constrain height */
+}
+.sidebar > * { pointer-events: auto; }
+
+.panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lift);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0; /* critical: lets panel-body's overflow:auto actually kick in instead of growing the box */
+}
+
+.panel-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--space-2) var(--space-3) 6px;
+  border-bottom: 1px solid var(--border-hairline);
+  flex: 0 0 auto;
+}
+.panel-header h2 { margin: 0; font-size: 1.2rem; }
+.btn-tour {
+  display: inline-flex; align-items: center; gap: 5px;
+  /* --c-bronze-dark, not --c-bronze: ivory-on-bronze measured 4.35:1 in day
+     mode (fails AA's 4.5:1) and a startling 2.78:1 in night mode (--c-bronze
+     is themed brighter for night but this text color isn't), bronze-dark
+     isn't theme-swapped at all, so it gives one value (6.48:1) that passes
+     comfortably in both themes instead of two values that each needed their
+     own fix. */
+  background: var(--c-bronze-dark); color: var(--c-ivory);
+  border: none; border-radius: 999px;
+  padding: 6px 12px 6px 9px; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.01em; white-space: nowrap;
+  transition: filter var(--dur-fast) var(--ease-atlas), transform var(--dur-fast) var(--ease-atlas);
+}
+.btn-tour:hover:not(:disabled) { filter: brightness(1.12); transform: translateY(-1px); }
+.btn-tour:disabled { opacity: 0.4; cursor: default; }
+.btn-tour-icon { width: 13px; height: 13px; display: inline-flex; }
+.btn-tour-icon svg { width: 100%; height: 100%; display: block; }
+.panel-close {
+  background: none; border: none; color: var(--c-stone);
+  width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.panel-close:hover { background: var(--bg-canvas); color: var(--text-primary); }
+
+.panel-body { padding: var(--space-3) var(--space-4); overflow-y: auto; flex: 1 1 auto; min-height: 0; }
+
+.stat-row { display: flex; gap: var(--space-4); margin-bottom: var(--space-3); }
+.stat { flex: 1; }
+.stat .num { font-family: var(--font-mono); font-size: 1.6rem; font-weight: 600; color: var(--c-bronze); display: block; line-height: 1.15; }
+.stat .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--c-label); }
+
+/* Result list */
+.record-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.record-card {
+  text-align: left; width: 100%;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  padding: 8px 11px;
+  display: flex; flex-direction: column; gap: 3px;
+  transition: transform var(--dur-fast) var(--ease-atlas), box-shadow var(--dur-fast) var(--ease-atlas);
+}
+.record-card:hover, .record-card:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+.record-card .rc-top { display: flex; align-items: center; gap: 6px; }
+.record-card .rc-type-dot { width: 6px; height: 6px; border-radius: 50%; flex: none; }
+.record-card .rc-name { font-weight: 600; font-size: 0.9rem; color: var(--text-primary); line-height: 1.3; }
+.record-card .rc-meta { font-size: 0.73rem; color: var(--text-secondary); font-family: var(--font-mono); }
+
+/* ---- Detail panel -------------------------------------------------------- */
+
+.detail-type-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  border-radius: 999px; padding: 4px 10px; font-size: 0.72rem;
+  font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+.detail-period { font-family: var(--font-mono); color: var(--c-bronze); font-size: 0.84rem; margin-bottom: 6px; }
+
+/* ---- The story: the account of a source in plain sentences, a drop cap, and a soft parchment frame.
+   The compiler's own description is embedded word for word; see docs/DATA.md for how stories are built. ---- */
+.narrative-desc {
+  position: relative;
+  margin: var(--space-4) 0 var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-3) var(--space-6);
+  background: linear-gradient(180deg, rgba(156, 107, 46, 0.08), transparent 65%);
+  border-left: 3px solid var(--c-bronze);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+.narrative-label {
+  display: block; font-family: var(--font-mono); font-size: 0.64rem;
+  text-transform: uppercase; letter-spacing: 0.1em; color: var(--c-label);
+  margin-bottom: 8px;
+}
+.narrative-text {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--text-primary);
+  margin: 0;
+}
+.narrative-text::first-letter {
+  font-size: 2.4em;
+  font-weight: 600;
+  float: left;
+  line-height: 0.82;
+  padding: 5px 6px 0 0;
+  color: var(--c-bronze);
+}
+.narrative-more {
+  margin: var(--space-3) 0 0; font-size: 0.86rem; line-height: 1.6; color: var(--text-secondary);
+}
+.narrative-more:last-child { font-size: 0.8rem; color: var(--c-label); }
+.narrative-empty {
+  font-style: italic;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  margin: var(--space-3) 0;
+}
+.detail-location { font-size: 0.84rem; color: var(--text-secondary); margin-bottom: var(--space-2); padding-left: 18px; position: relative; }
+.detail-location svg { position: absolute; left: 0; top: 2px; width: 13px; height: 13px; }
+.precision-tag {
+  display: inline-block; margin-left: 8px; padding: 2px 9px;
+  font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em;
+  border-radius: var(--radius-sm); vertical-align: middle;
+  background: var(--c-gold); color: var(--c-charcoal); opacity: 0.85;
+}
+.precision-tag.unresolved { background: var(--c-maroon); color: var(--c-ivory); }
+.precision-tag.district { background: var(--c-copper); color: var(--c-ivory); opacity: 0.9; }
+.precision-note {
+  font-size: 0.78rem; color: var(--c-label); border-top: 1px dashed var(--border-hairline);
+  margin-top: var(--space-4); padding-top: var(--space-3);
+}
+.precision-note.group-note {
+  border-top: none; margin-top: var(--space-2); padding: var(--space-3);
+  background: rgba(212, 154, 63, 0.1); border-radius: var(--radius-sm);
+  color: var(--text-secondary); font-size: 0.82rem;
+}
+.precision-note.group-note strong { color: var(--c-bronze); }
+
+/* ---- Timeline ------------------------------------------------------------ */
+
+.timeline-panel {
+  position: absolute;
+  left: var(--space-4);
+  right: calc(var(--sidebar-width) + 52px + var(--space-4)); /* clears the sidebar (offset 52px from the edge) + its own margin */
+  bottom: 38px; /* clears MapLibre's Scale control at bottom-left */
+  z-index: 18;
+  max-width: 480px;
+}
+.timeline-track-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lift);
+  padding: 7px var(--space-3);
+}
+.timeline-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.timeline-head h3 { font-family: var(--font-body); text-transform: uppercase; font-size: 0.66rem; letter-spacing: 0.06em; color: var(--c-label); margin: 0; }
+.timeline-range-label { font-family: var(--font-mono); font-size: 0.72rem; color: var(--c-bronze); }
+.timeline-histogram {
+  height: 34px; display: flex; align-items: flex-end; gap: 1px;
+}
+/* The full-height column is the click target; the bar inside it only draws the count. */
+.timeline-col { flex: 1; height: 100%; display: flex; align-items: flex-end; cursor: pointer; border-radius: 2px; }
+.timeline-col:hover .timeline-bar { background: var(--c-terracotta); }
+.timeline-bar { width: 100%; background: var(--c-sand); border-radius: 2px 2px 0 0; transition: background var(--dur-fast) var(--ease-atlas), height var(--dur-med) var(--ease-atlas); min-height: 2px; }
+.timeline-bar.active { background: var(--c-bronze); }
+
+.dual-slider { position: relative; height: 24px; margin-top: 3px; }
+.dual-slider .timeline-slider {
+  position: absolute; left: 0; right: 0; top: 0;
+  width: 100%; margin: 0; background: none; pointer-events: none;
+  -webkit-appearance: none; appearance: none;
+}
+.dual-slider .timeline-slider::-webkit-slider-runnable-track { background: var(--c-sand); height: 2px; border-radius: 2px; }
+.dual-slider .timeline-slider::-moz-range-track { background: var(--c-sand); height: 2px; border-radius: 2px; }
+.dual-slider .timeline-slider::-webkit-slider-thumb {
+  /* 24x24, not the previous 12x12. WCAG 2.2's 24x24 CSS px minimum touch
+     target size (SC 2.5.8). The visible dot can look smaller via a
+     transparent border creating padding around a smaller painted center,
+     but the draggable hit area itself needs to actually be 24x24. */
+  -webkit-appearance: none; pointer-events: auto;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--c-terracotta); background-clip: content-box;
+  border: 7px solid transparent; box-shadow: 0 0 0 2px var(--bg-surface), var(--shadow-soft);
+  margin-top: -11px; cursor: grab;
+}
+.dual-slider .timeline-slider::-moz-range-thumb {
+  pointer-events: auto; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--c-terracotta); background-clip: content-box;
+  border: 7px solid transparent; box-shadow: 0 0 0 2px var(--bg-surface), var(--shadow-soft);
+  cursor: grab;
+}
+
+/* ---- Loading sequence ------------------------------------------------------ */
+
+.loading-screen {
+  position: fixed; inset: 0; z-index: 100;
+  background: var(--c-charcoal);
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  color: var(--c-ivory);
+  overflow-y: auto;
+  padding: var(--space-6) var(--space-4);
+}
+.loading-screen .compass {
+  width: 56px; height: 56px; margin-bottom: var(--space-5); opacity: 0.85;
+}
+.loading-screen h1 { color: var(--c-ivory); font-size: 1.6rem; text-align: center; padding: 0 var(--space-5); }
+/* #loading-title shrink-wraps to its widest line (the wrapped heading), so a left-aligned eyebrow sat flush
+   left inside it. Centre both. letter-spacing also adds a gap AFTER the last letter, which pulls centred text
+   slightly left, so the same amount is added as left padding to balance it. */
+.loading-screen #loading-title { text-align: center; }
+.loading-screen .eyebrow { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.18em; padding-left: 0.18em; text-align: center; text-transform: uppercase; color: var(--c-gold); margin-bottom: var(--space-3); }
+.loading-screen .skip-loading {
+  margin-top: var(--space-6); background: none; border: 1px solid rgba(251,248,241,0.3);
+  color: var(--c-ivory); border-radius: 999px; padding: 8px 18px; font-size: 0.8rem;
+}
+
+/* ---- Toast / empty states --------------------------------------------------- */
+
+.empty-state { text-align: center; padding: var(--space-5) var(--space-3); color: var(--text-secondary); font-size: 0.76rem; line-height: 1.4; }
+.empty-state svg { width: 24px; height: 24px; color: var(--c-stone); margin-bottom: var(--space-2); }
+
+/* ---- Accuracy note (merged into the loading screen, not a separate modal) ---- */
+
+.accuracy-note {
+  max-width: 440px; margin-top: var(--space-5); padding: var(--space-5);
+  background: rgba(251, 248, 241, 0.06); border: 1px solid rgba(251, 248, 241, 0.16);
+  border-radius: var(--radius-lg); text-align: left;
+}
+.accuracy-note p { color: rgba(251, 248, 241, 0.75); font-size: 0.85rem; margin-bottom: var(--space-3); }
+.modal-legend { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.modal-legend li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.82rem; color: rgba(251, 248, 241, 0.75); }
+.modal-legend .dot { width: 11px; height: 11px; border-radius: 50%; flex: none; margin-top: 4px; }
+.modal-legend .dot-medium { opacity: 0.8; box-shadow: 0 0 6px 4px rgba(227, 167, 94, 0.22); }
+.modal-legend .dot-soft { opacity: 0.6; box-shadow: 0 0 10px 7px rgba(227, 167, 94, 0.14); }
+.modal-checkbox { display: flex; align-items: center; gap: 8px; font-size: 0.8rem; color: rgba(251, 248, 241, 0.7); cursor: pointer; }
+.modal-checkbox input { accent-color: var(--c-gold); }
+
+/* ---- Responsive ------------------------------------------------------------- */
+
+@media (max-width: 720px) {
+  .topbar { flex-wrap: wrap; }
+  .brand { order: 1; }
+  .search-wrap { order: 2; flex-basis: 100%; max-width: none; }
+  .filterbar {
+    display: none;
+    position: absolute; top: 130px; left: var(--space-3); right: var(--space-3);
+    max-width: none; z-index: 25;
+  }
+  .filterbar.mobile-open { display: flex; }
+  .sidebar {
+    left: var(--space-3); right: var(--space-3); width: auto;
+    top: auto; bottom: 0; height: 60vh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+  .sidebar .panel { border-radius: var(--radius-lg) var(--radius-lg) 0 0; height: 100%; }
+  .timeline-panel { left: var(--space-3); right: var(--space-3); bottom: calc(60vh + var(--space-3)); }
+  .filter-toggle-btn { display: flex !important; }
+}
+
+.filter-toggle-btn { display: none; }
+
+/* ---- General-purpose modal (About panel), theme-reactive, since this one
+   sits over the app itself (which can be day or night), unlike the loading
+   screen's accuracy note which is always on a fixed-dark background ------ */
+
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 90;
+  background: rgba(23, 20, 16, 0.55);
+  display: none;
+  align-items: center; justify-content: center;
+  padding: var(--space-4);
+}
+.modal-overlay.open { display: flex; }
+.modal-card {
+  background: var(--bg-surface); border: 1px solid var(--border-hairline);
+  border-top: 3px solid var(--c-bronze);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-lift);
+  max-width: 460px; width: 100%;
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  max-height: 82vh; overflow-y: auto;
+}
+.about-card { max-width: 560px; }
+.about-body h3 {
+  font-family: var(--font-body); font-size: 0.78rem; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--c-bronze); margin: 18px 0 6px;
+}
+.about-body h3:first-child { margin-top: 0; }
+.about-body p { font-size: 0.82rem; line-height: 1.55; color: var(--text-secondary); margin-bottom: 8px; }
+.about-body ul { margin: 0 0 8px; padding-left: 18px; }
+.about-body li { font-size: 0.8rem; line-height: 1.5; color: var(--text-secondary); margin-bottom: 6px; }
+.about-stats-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  margin: 8px 0 4px;
+}
+.about-stat {
+  background: var(--bg-canvas); border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm); padding: 8px 10px; text-align: center;
+}
+.about-stat .n { display: block; font-family: var(--font-mono); font-weight: 600; font-size: 1.1rem; color: var(--c-bronze); }
+.about-stat .l { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--c-label); }
+
+/* ---- Virtual tour ---------------------------------------------------------- */
+
+/* While touring, the map itself is the show, the regular chrome around it
+   (source list, timeline, filters) would just compete with the cinematic
+   camera moves and the floating tour card, so it steps aside. The topbar
+   stays, both so theme/reset/about remain reachable and as a visual anchor
+   that the app hasn't gone anywhere. */
+#app.touring .sidebar,
+#app.touring .timeline-panel,
+#app.touring .filterbar {
+  display: none;
+}
+
+.tour-panel {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-5);
+  transform: translateX(-50%);
+  width: min(560px, 94vw);
+  z-index: 40; /* above the map controls and timeline, below the About modal */
+  pointer-events: none;
+}
+.tour-panel .tour-card { pointer-events: auto; }
+
+.tour-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lift);
+  overflow: hidden;
+}
+.tour-card-inner { position: relative; padding: var(--space-4) var(--space-5) var(--space-4); }
+
+.tour-progress-track { height: 3px; background: var(--border-hairline); }
+.tour-progress-fill { height: 100%; width: 0%; background: var(--c-terracotta); }
+
+.tour-exit {
+  position: absolute; top: var(--space-3); right: var(--space-3);
+  width: 30px; height: 30px;
+}
+.tour-exit svg { width: 14px; height: 14px; }
+
+.tour-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; padding-right: 34px; }
+.tour-counter { font-size: 0.74rem; color: var(--c-label); }
+
+/* Each stop's content restarts this on arrival for a small "reveal" beat
+   rather than the text just snapping into place mid-camera-move. */
+@keyframes tourStopIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tour-stop-in { animation: tourStopIn var(--dur-med) var(--ease-atlas) both; }
+@media (prefers-reduced-motion: reduce) { .tour-stop-in { animation: none; } }
+
+.tour-narrative { margin: var(--space-3) 0 var(--space-4); max-height: 32vh; overflow-y: auto; }
+
+.tour-controls { display: flex; align-items: center; justify-content: center; gap: var(--space-3); }
+.tour-play-btn {
+  /* Same fix as .btn-tour above: --c-bronze-dark isn't theme-swapped, so it
+     gives one ivory-on-it contrast value (6.48:1) that passes in both
+     themes, instead of --c-bronze which fails in day mode (4.35:1) and
+     fails badly in night mode (2.78:1). */
+  background: var(--c-bronze-dark); color: var(--c-ivory); border-color: var(--c-bronze-dark);
+}
+.tour-play-btn:hover { filter: brightness(1.12); }
+.tour-play-btn svg { width: 15px; height: 15px; }
+
+@media (max-width: 720px) {
+  .tour-panel { bottom: var(--space-3); width: 94vw; }
+  .tour-narrative { max-height: 26vh; }
+  .tour-card-inner { padding: var(--space-3) var(--space-4); }
+}
+
+/* ---- Static map attribution ------------------------------------------------
+   Replaces MapLibre's built-in attribution control, which is disabled in
+   js/atlas.js (see SECURITY.md, SEC-01). It sits in the strip below the
+   sidebar so it never overlaps the explorer panel, the zoom controls
+   (right ~10px) or the tour card (bottom 24px; this tops out at ~22px). */
+.map-attribution {
+  position: absolute; z-index: 19; margin: 0;
+  right: 56px; bottom: 4px;
+  padding: 1px 8px; border-radius: var(--radius-sm);
+  font-size: 0.7rem; line-height: 16px; color: var(--c-label);
+  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+}
+.map-attribution a { color: var(--c-link); }
+
+@media (max-width: 720px) {
+  /* The explorer is a bottom sheet here, so sit just above it (and nudge the
+     timeline up to make room), otherwise the sheet would cover this and the
+     required credit would be invisible. */
+  .map-attribution { right: var(--space-3); bottom: calc(60vh + 2px); }
+  .timeline-panel { bottom: calc(60vh + var(--space-3) + 20px); }
+  /* The sheet is hidden during a tour, so drop back to the screen edge, with
+     the tour card lifted just clear of it. */
+  #app.touring .map-attribution { bottom: 4px; }
+  .tour-panel { bottom: 26px; }
+}
+
+/* ---- Timeline additions ---- */
+.timeline-note { margin: 4px 0 0; font-size: 0.7rem; line-height: 1.4; color: var(--c-label); }
+.timeline-note:empty { display: none; }
+/* Where the two handles meet, the top one hides the other: raise the one that can still move away. */
+.dual-slider.min-on-top #timeline-min { z-index: 3; }
+
+/* ---- Sources sharing one location: an expandable tree in the detail panel ---- */
+.detail-subhead {
+  font-family: var(--font-body); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--c-label); margin: var(--space-4) 0 var(--space-2);
+}
+.location-tree {
+  margin: var(--space-4) 0 var(--space-3);
+  border: 1px solid var(--border-hairline); border-radius: var(--radius-md); background: var(--bg-canvas);
+}
+.location-tree > summary {
+  display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none;
+  padding: 10px 12px; font-size: 0.88rem; font-weight: 600; color: var(--text-primary);
+}
+.location-tree > summary::-webkit-details-marker { display: none; }
+.location-tree > summary::before {
+  content: ''; flex: none; width: 7px; height: 7px;
+  border-right: 2px solid var(--c-bronze); border-bottom: 2px solid var(--c-bronze);
+  transform: rotate(-45deg); transition: transform var(--dur-fast) var(--ease-atlas);
+}
+.location-tree[open] > summary::before { transform: rotate(45deg); }
+.lt-place {
+  display: flex; gap: 6px; margin: 0; padding: 0 12px 8px;
+  font-size: 0.78rem; line-height: 1.4; color: var(--text-secondary);
+}
+.lt-place svg { flex: none; width: 13px; height: 13px; margin-top: 2px; }
+.lt-list {
+  list-style: none; margin: 0 12px 12px 18px; padding: 0 0 0 12px;
+  border-left: 2px solid var(--border-hairline); max-height: 15rem; overflow-y: auto;
+}
+.lt-item { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lt-item::before { content: ''; position: absolute; left: -12px; top: 50%; width: 10px; border-top: 2px solid var(--border-hairline); }
+.lt-row {
+  display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 7px 8px;
+  border: none; border-radius: var(--radius-sm); background: none; font: inherit; color: inherit; text-align: left;
+}
+button.lt-pick { cursor: pointer; }
+button.lt-pick:hover, button.lt-pick:focus-visible { background: var(--bg-surface); }
+.lt-dot { flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; }
+.lt-name { display: block; font-size: 0.84rem; font-weight: 600; line-height: 1.3; }
+.lt-meta { display: block; font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-secondary); }
+.lt-item.is-current .lt-row { background: rgba(156, 107, 46, 0.1); }
+.lt-here { flex: none; padding-right: 8px; font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--c-label); }
+
+/* ---- Source statement (every record) and search note ---- */
+.source-statement {
+  margin: var(--space-4) 0 0; padding-top: var(--space-3); border-top: 1px dashed var(--border-hairline);
+  font-size: 0.74rem; line-height: 1.55; color: var(--c-label);
+}
+.search-result-note { padding: 8px 12px; border-top: 1px solid var(--border-hairline); font-size: 0.74rem; color: var(--c-label); }

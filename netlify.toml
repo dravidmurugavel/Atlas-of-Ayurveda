@@ -1,0 +1,14 @@
+# Netlify configuration. Headers live in _headers (Netlify reads that file
+# automatically); this file handles the 404 fallback and confirms which
+# folder actually gets published.
+#
+# scripts/build-dist.mjs assembles ONLY the public files into dist/ (excluding tools/, data/source/ and
+# dev docs) and Netlify publishes that folder, see DEPLOYMENT.md.
+[build]
+  command = "node scripts/build-dist.mjs"
+  publish = "dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

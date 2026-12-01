@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- A 404 page is served at arbitrary URLs, so its relative links (favicon, home) must resolve from the
+     site root, not from whatever missing path was requested. "/" is right for a root-hosted site;
+     scripts/build-dist.mjs rewrites it to SITE_URL for sub-path hosts such as GitHub project pages. -->
+<base href="/">
+<title>Page not found | Atlas of Archaeological Sources for Ayurveda</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+  html, body {
+    margin: 0; height: 100%;
+    background: #2B241C; color: #F1E9D7;
+    font-family: Georgia, 'Iowan Old Style', serif;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .wrap { max-width: 420px; text-align: center; padding: 0 24px; }
+  .compass { width: 64px; height: 64px; margin: 0 auto 24px; color: #E3A75E; }
+  .compass svg { width: 100%; height: 100%; }
+  h1 { font-size: 1.6rem; margin: 0 0 12px; font-weight: 600; }
+  p { font-family: Georgia, serif; color: #cbbfa4; line-height: 1.6; margin: 0 0 24px; }
+  a {
+    display: inline-block; color: #2B241C; background: #E3A75E;
+    text-decoration: none; padding: 10px 22px; border-radius: 999px;
+    font-family: -apple-system, 'Segoe UI', sans-serif; font-weight: 600; font-size: 0.9rem;
+  }
+  a:hover { background: #d69a4f; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="compass" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+        <circle cx="12" cy="12" r="9.5"/>
+        <path d="M15.5 8.5 13 13l-4.5 2.5L11 11z" fill="currentColor" stroke="none"/>
+      </svg>
+    </div>
+    <h1>This location isn't on the map</h1>
+    <p>The page you're looking for doesn't exist, or the link may be out of date.</p>
+    <a href="./">Return to the atlas</a>
+  </div>
+</body>
+</html>

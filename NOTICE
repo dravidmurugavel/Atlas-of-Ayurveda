@@ -1,0 +1,20 @@
+Atlas of Archaeological Sources for Ayurveda
+Copyright 2026 Dravid Murugavel (https://github.com/dravidmurugavel)
+
+This product includes the application code and the compiled archaeological
+source dataset (data/atlas.geojson), licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+Third-party components keep their own licenses and are NOT relicensed
+under Apache-2.0:
+
+  - MapLibre GL JS (vendor/maplibre-gl.js, .css) ......... BSD-3-Clause
+  - Chart.js (vendor/chart.umd.min.js) ................... MIT
+  - GSAP (vendor/gsap.min.js) ............................ GreenSock Standard License
+  - Fraunces, Source Sans 3, IBM Plex Mono (assets/fonts/) SIL Open Font License 1.1
+                                                          (see assets/fonts/OFL-*.txt)
+  - Map data: (c) OpenStreetMap contributors (ODbL), served via OpenFreeMap
+  - Geocoding reference data (build-time only, not deployed):
+    tools/geo/india_post_offices.csv, derived from the India Post post-office
+    directory. Provenance and licence NOT verified for this copy; see
+    tools/geo/README.md before redistributing.

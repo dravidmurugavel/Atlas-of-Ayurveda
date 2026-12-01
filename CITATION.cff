@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this atlas or its dataset in your work, please cite it as below."
+title: "Atlas of Archaeological Sources for Ayurveda"
+abstract: >-
+  An interactive map and dataset of 245 archaeological sources (mostly inscriptions)
+  relevant to the history of Ayurveda across the Indian subcontinent, with derived
+  locations and approximate dates. Location precision varies by record; see docs/DATA.md.
+type: software
+authors:
+  # Name taken from the GitHub account; confirm the spelling you want cited.
+  - family-names: Murugavel
+    given-names: Dravid
+    alias: dravidmurugavel
+version: 1.1.0
+date-released: "2026-11-09"
+license: Apache-2.0
+repository-code: "https://github.com/dravidmurugavel/atlas-of-ayurveda"
+url: "https://dravidmurugavel.github.io/atlas-of-ayurveda/"
+keywords:
+  - Ayurveda
+  - archaeology
+  - epigraphy
+  - digital humanities
+  - history of medicine
+  - GeoJSON

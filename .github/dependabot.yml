@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # The libraries in package.json are VENDORED into vendor/. Dependabot can't update those files.
+  # A Dependabot PR here is an ALERT: to act on it, download the new release from npm, replace the
+  # vendor/ file, update vendor-hashes.json (version + sha256) and the ?v= query in index.html,
+  # then re-run the tests. See DEPENDENCIES.md. (MapLibre >= 6 is ESM-only: see SECURITY.md.)
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

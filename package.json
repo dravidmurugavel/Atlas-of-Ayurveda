@@ -1,0 +1,50 @@
+{
+  "name": "atlas-of-ayurveda-archaeology",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Atlas of Archaeological Sources for Ayurveda \u2014 an interactive, static, privacy-friendly map. The runtime has no npm dependencies: the libraries below are VENDORED into vendor/ and listed here only so Dependabot, npm audit and the integrity check can see them (docs/DEPENDENCIES.md).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "preview": "node scripts/build-dist.mjs && node scripts/serve-dist.mjs",
+    "build": "node scripts/build-dist.mjs",
+    "build:pages": "node scripts/build-dist.mjs --target=pages",
+    "bump": "node scripts/bump-version.mjs",
+    "test": "node --test \"tests/unit/*.test.mjs\"",
+    "test:browser": "playwright test --config tests/browser/playwright.config.mjs",
+    "verify-vendor": "node scripts/verify-vendor.mjs",
+    "audit": "node scripts/audit-gate.mjs",
+    "test:pipeline": "python3 -m unittest discover -s tests/python",
+    "test:all": "npm test && npm run test:pipeline"
+  },
+  "dependencies": {
+    "chart.js": "4.4.4",
+    "gsap": "3.12.5",
+    "maplibre-gl": "4.7.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "jsdom": "31.0.0"
+  },
+  "homepage": "https://github.com/dravidmurugavel/atlas-of-ayurveda#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dravidmurugavel/atlas-of-ayurveda.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dravidmurugavel/atlas-of-ayurveda/issues"
+  },
+  "author": "Dravid Murugavel (https://github.com/dravidmurugavel)",
+  "keywords": [
+    "ayurveda",
+    "archaeology",
+    "history",
+    "map",
+    "maplibre",
+    "digital-humanities",
+    "geojson"
+  ]
+}

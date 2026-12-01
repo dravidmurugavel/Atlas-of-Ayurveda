@@ -1,0 +1,29 @@
+name: Bug report
+description: Something in the app does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: "What did you do, what did you expect, and what happened instead?"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and OS
+      placeholder: "Firefox 130 on Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Browser console output
+      description: "Open DevTools (F12), then Console. Paste any red errors, especially ones mentioning Content Security Policy."
+      render: text
+  - type: input
+    id: url
+    attributes:
+      label: Where were you using it?
+      description: "The live site, or a local or preview build?"

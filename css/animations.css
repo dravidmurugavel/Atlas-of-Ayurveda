@@ -1,0 +1,32 @@
+/* ==========================================================================
+   Animation definitions
+   ========================================================================== */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes sunToMoon {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(-95deg) scale(0.7); opacity: 0.4; }
+  100% { transform: rotate(-180deg) scale(1); }
+}
+
+.anim-in { animation: fadeUp var(--dur-med) var(--ease-atlas) both; }
+.anim-in-right { animation: slideInRight var(--dur-med) var(--ease-atlas) both; }
+.icon-spin svg { animation: sunToMoon 0.5s var(--ease-atlas) both; }
+
+/* Record cards stagger in via an inline --i custom property set at render
+   time (see sidebar.js) rather than nth-child, since the list length varies. */
+.record-card.anim-in { animation-delay: calc(var(--i, 0) * 28ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-in, .anim-in-right { animation: none; }
+}

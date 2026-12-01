@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#F1E9D7"/>
+
+  <!-- Faint scattered "map marker" dots for texture, echoing the app's cluster markers -->
+  <g fill="#9C6B2E" opacity="0.16">
+    <circle cx="120" cy="90" r="5"/>
+    <circle cx="1080" cy="120" r="4"/>
+    <circle cx="980" cy="520" r="6"/>
+    <circle cx="150" cy="540" r="4"/>
+    <circle cx="1020" cy="260" r="3"/>
+    <circle cx="90" cy="320" r="3.5"/>
+    <circle cx="1130" cy="420" r="5"/>
+    <circle cx="60" cy="480" r="3"/>
+  </g>
+
+  <!-- Compass mark, matching the loading-screen icon -->
+  <g transform="translate(150,225)">
+    <circle cx="90" cy="90" r="86" fill="none" stroke="#2B241C" stroke-width="3"/>
+    <path d="M 138 66 L 96 90 L 60 138 L 90 96 Z" fill="#B0512E"/>
+  </g>
+
+  <text x="410" y="255" font-family="Source Sans 3" font-size="24" letter-spacing="4" fill="#7C7364">DIGITAL ATLAS &#183; INDIAN SUBCONTINENT</text>
+  <text x="405" y="335" font-family="Fraunces" font-weight="600" font-size="64" fill="#2B241C">Archaeological Sources</text>
+  <text x="405" y="405" font-family="Fraunces" font-weight="600" font-size="64" fill="#2B241C">for Ayurveda</text>
+
+  <text x="410" y="470" font-family="Source Sans 3" font-size="26" fill="#5A5044">An interactive map of 245 archaeological sources</text>
+  <text x="410" y="504" font-family="Source Sans 3" font-size="26" fill="#5A5044">connected to the history of Ayurveda.</text>
+
+  <rect x="410" y="540" width="60" height="4" fill="#B0512E"/>
+</svg>

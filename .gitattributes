@@ -1,0 +1,12 @@
+* text=auto eol=lf
+
+# Keep GitHub's language statistics and diffs about the project's own code
+vendor/**              linguist-vendored
+tools/geo/**           linguist-vendored
+data/atlas.geojson     linguist-generated
+package-lock.json      linguist-generated
+
+# Binary files
+*.xlsx  binary
+*.png   binary
+*.woff2 binary

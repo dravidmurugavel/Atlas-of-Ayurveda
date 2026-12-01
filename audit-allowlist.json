@@ -1,0 +1,11 @@
+{
+  "_comment": "Advisories knowingly tolerated for a limited time. Each entry MUST have a reason and an expiry date; scripts/audit-gate.mjs fails once an entry expires, so an accepted risk can't quietly become permanent.",
+  "allow": [
+    {
+      "id": "GHSA-jrc7-96c5-q579",
+      "package": "maplibre-gl",
+      "reason": "CVE-2026-85061 (MapLibre attribution XSS). Mitigated by (A) MapLibre's attribution control being disabled in js/atlas.js with a static first-party credit instead, and (B) a CSP with script-src 'self'. Real fix is the MapLibre >= 6.4.1 migration (ESM-only), scheduled, see SECURITY.md SEC-01.",
+      "expires": "2026-11-20"
+    }
+  ]
+}

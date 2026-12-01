@@ -1,0 +1,206 @@
+/* ==========================================================================
+   Atlas of Archaeological Sources for Ayurveda. Design Tokens & Base Layout
+   ========================================================================== */
+
+/* Self-hosted fonts, see assets/fonts/OFL-*.txt for license text.
+   Previously loaded from fonts.googleapis.com/fonts.gstatic.com; self-hosted
+   now to remove a third-party request that sent every visitor's IP to
+   Google on every page load, and to save a cross-origin connection. */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('../assets/fonts/Fraunces-Variable.woff2') format('woff2-variations'),
+       url('../assets/fonts/Fraunces-Variable.woff2') format('woff2');
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Source Sans 3';
+  src: url('../assets/fonts/SourceSans3-Variable.woff2') format('woff2-variations'),
+       url('../assets/fonts/SourceSans3-Variable.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../assets/fonts/IBMPlexMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('../assets/fonts/IBMPlexMono-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* -- Exploration Mode (light / parchment) -- */
+  --c-ivory: #FBF8F1;
+  --c-parchment: #F1E9D7;
+  --c-sand: #E3D3AF;
+  --c-bronze: #9C6B2E;
+  --c-bronze-dark: #7A5222;
+  --c-link: #7A5222; /* theme-aware link color, measured 5.68:1 on the day canvas, passes AA; --c-bronze itself measures 3.81:1 here and fails */
+  --c-label: var(--text-secondary); /* theme-aware small-label color, see [data-theme="night"] override below */
+  --c-terracotta: #B0512E;
+  --c-stone: #7C7364;
+  --c-charcoal: #2B241C;
+  --c-forest: #4B5F44;
+  --c-indigo: #3C4A68;
+  --c-gold: #B9922B;
+  --c-copper: #B4713A;
+  --c-turquoise: #3E8E85;
+  --c-maroon: #6B2C2C;
+  --c-olive: #6B6B3A;
+  --c-slate: #566178;
+
+  --bg-canvas: var(--c-parchment);
+  --bg-surface: var(--c-ivory);
+  --bg-surface-raised: #ffffff;
+  --border-hairline: rgba(43, 36, 28, 0.14);
+  --text-primary: var(--c-charcoal);
+  --text-secondary: #5A5044;
+  --text-on-accent: var(--c-ivory);
+  --shadow-soft: 0 2px 10px rgba(43, 36, 28, 0.08);
+  --shadow-lift: 0 12px 32px rgba(43, 36, 28, 0.18);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Source Sans 3', 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SF Mono', monospace;
+
+  --ease-atlas: cubic-bezier(0.22, 0.9, 0.24, 1);
+  --dur-fast: 160ms;
+  --dur-med: 320ms;
+  --dur-slow: 620ms;
+
+  /* Single source of truth for the Explore/detail sidebar's width, referenced
+     by both .sidebar itself and .timeline-panel (which needs to know how
+     much room the sidebar takes up on the right so it doesn't run under it).
+     clamp() lets it grow when extending the panel leftward on wide screens
+     without ever getting so wide it crowds the map on narrower desktops. */
+  --sidebar-width: clamp(300px, 27vw, 400px);
+}
+
+[data-theme="night"] {
+  --bg-canvas: #171410;
+  --bg-surface: #211d17;
+  --bg-surface-raised: #2a251d;
+  --border-hairline: rgba(241, 233, 215, 0.12);
+  --text-primary: #EFE7D6;
+  --text-secondary: #B9AD97;
+  --text-on-accent: #171410;
+  --c-bronze: #C68A44;
+  --c-terracotta: #D3714A;
+  --c-stone: #A89C87;
+  --c-link: #C68A44; /* matches night --c-bronze, measured 6.22:1, already fine, unlike the day-mode value */
+  --shadow-soft: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --shadow-lift: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-med: 0ms; --dur-slow: 0ms; }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.theme-transition, body.theme-transition * {
+  transition: background-color var(--dur-slow) var(--ease-atlas),
+              color var(--dur-slow) var(--ease-atlas),
+              border-color var(--dur-slow) var(--ease-atlas) !important;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin: 0 0 var(--space-2);
+}
+
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.05rem; }
+
+p { margin: 0 0 var(--space-3); color: var(--text-secondary); }
+
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+button {
+  font-family: var(--font-body);
+  color: inherit; /* buttons don't inherit text color by default in browsers , 
+    without this, any button-based component (record cards, chips, etc.)
+    silently falls back to a UA default color instead of the theme's. */
+  cursor: pointer;
+}
+
+a { color: var(--c-link); } /* was var(--c-bronze), measured 3.81:1 on the day canvas, fails WCAG AA (4.5:1) for normal text; --c-link is a theme-aware token that passes in both themes (see :root/[data-theme="night"]) */
+
+::selection { background: var(--c-sand); color: var(--c-charcoal); }
+
+/* Visible focus ring everywhere, incl. custom controls */
+:focus-visible {
+  outline: 2px solid var(--c-terracotta);
+  outline-offset: 2px;
+}
+
+/* -------------------------------------------------------------------- */
+/* App shell                                                             */
+/* -------------------------------------------------------------------- */
+
+#app {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  background: var(--bg-canvas);
+}
+
+#map {
+  position: absolute;
+  inset: 0;
+}
+
+/* Tint the base map to sit within the parchment palette rather than raw OSM colors */
+#map .maplibregl-canvas { filter: sepia(0.18) saturate(0.75) brightness(1.03) contrast(0.97); }
+[data-theme="night"] #map .maplibregl-canvas { filter: saturate(0.8) brightness(0.94) contrast(1.06); }
+
+
+.skip-link {
+  position: absolute; left: -999px; top: 0; z-index: 999;
+  background: var(--c-charcoal); color: var(--c-ivory);
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-sm);
+}
+.skip-link:focus { left: var(--space-3); top: var(--space-3); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}

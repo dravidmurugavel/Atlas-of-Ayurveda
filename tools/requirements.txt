@@ -1,0 +1,5 @@
+# Offline data pipeline only (tools/*.py). The website itself has no Python dependency.
+# Versions the shipped data was built and verified with (Python 3.12).
+pandas==3.0.2
+openpyxl==3.1.5
+requests==2.33.1     # only needed by tools/geocode_with_nominatim.py

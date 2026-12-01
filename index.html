@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Atlas of Archaeological Sources for Ayurveda</title>
+<meta name="description" content="An interactive atlas of archaeological evidence for the history of Ayurveda across the Indian subcontinent.">
+<link rel="canonical" href="https://REPLACE-WITH-YOUR-DOMAIN/">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Atlas of Archaeological Sources for Ayurveda">
+<meta property="og:description" content="An interactive atlas of archaeological evidence for the history of Ayurveda across the Indian subcontinent.">
+<meta property="og:image" content="https://REPLACE-WITH-YOUR-DOMAIN/assets/og-image.png">
+<meta property="og:url" content="https://REPLACE-WITH-YOUR-DOMAIN/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Atlas of Archaeological Sources for Ayurveda">
+<meta name="twitter:description" content="An interactive atlas of archaeological evidence for the history of Ayurveda across the Indian subcontinent.">
+<meta name="twitter:image" content="https://REPLACE-WITH-YOUR-DOMAIN/assets/og-image.png">
+
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+
+<link rel="stylesheet" href="vendor/maplibre-gl.css?v=4.7.1">
+
+<link rel="stylesheet" href="css/main.css?v=35">
+<link rel="stylesheet" href="css/components.css?v=35">
+<link rel="stylesheet" href="css/animations.css?v=35">
+</head>
+<body data-theme="day">
+
+<a class="skip-link" href="#detail-panel">Skip to source detail</a>
+
+<div id="loading-screen" class="loading-screen" role="status" aria-live="polite">
+  <div class="compass" id="loading-compass">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" width="100%" height="100%">
+      <circle cx="12" cy="12" r="9.5"/>
+      <path d="M15.5 8.5 13 13l-4.5 2.5L11 11z" fill="currentColor" stroke="none"/>
+    </svg>
+  </div>
+  <div id="loading-title">
+    <div class="eyebrow">Digital Atlas &middot; Indian Subcontinent</div>
+    <h1>Archaeological Sources for&nbsp;Ayurveda</h1>
+  </div>
+
+  <div id="accuracy-note" class="accuracy-note">
+    <p>
+      Not every source here has a confirmed exact location. Many historical
+      sites are recorded only by district or region. Markers are shaded by
+      confidence:
+    </p>
+    <ul class="modal-legend">
+      <li><span class="dot" style="background:#E3A75E"></span><span><strong>Solid, tight marker:</strong> a specific known site or postal locality</span></li>
+      <li><span class="dot dot-medium" style="background:#E3A75E"></span><span><strong>Medium, softer marker:</strong> placed at the district centre</span></li>
+      <li><span class="dot dot-soft" style="background:#E3A75E"></span><span><strong>Faint, wide marker:</strong> placed at the state or region centre only</span></li>
+    </ul>
+    <label class="modal-checkbox"><input type="checkbox" id="accuracy-dontshow"> Don&rsquo;t show this note again</label>
+  </div>
+
+  <button class="skip-loading" id="skip-loading">Enter the atlas</button>
+</div>
+
+<div id="app" aria-hidden="true">
+  <div id="map" role="application" aria-label="Interactive map of archaeological sources"></div>
+  <!-- First-party replacement for MapLibre's attribution control (disabled in js/atlas.js, see
+       SECURITY.md SEC-01). Wording mirrors the `attribution` field served by
+       https://tiles.openfreemap.org/planet; re-check it if the provider changes its terms. -->
+  <p class="map-attribution"><a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer">&copy; OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a></p>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>Atlas of Ayurveda</h1>
+      <span class="eyebrow">Archaeology</span>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true"></span>
+      <input id="search-input" class="search-input" type="text" placeholder="Search sources, places, descriptions&hellip;" aria-label="Search archaeological sources" autocomplete="off">
+      <div id="search-results" class="search-results" role="listbox" aria-label="Search results"></div>
+    </div>
+
+    <button class="icon-btn filter-toggle-btn" id="filter-toggle" type="button" aria-label="Show filters" aria-expanded="false" aria-controls="filterbar"></button>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between day and night themes" title="Switch between day and night themes"></button>
+    <button class="icon-btn" id="reset-view" type="button" aria-label="Reset the map view, search and filters" title="Reset view, search and filters"></button>
+    <button class="icon-btn" id="about-toggle" type="button" aria-label="About this atlas &amp; data methodology" title="About this atlas &amp; data methodology"></button>
+  </header>
+
+  <div class="filterbar" id="filterbar">
+    <div class="filter-group">
+      <h3>Resource type</h3>
+      <div class="chip-row" id="type-filters"></div>
+    </div>
+    <div class="filter-group">
+      <h3>Region</h3>
+      <div class="chip-row" id="region-filters" style="max-height:140px; overflow-y:auto;"></div>
+    </div>
+    <button class="icon-btn" id="clear-filters" type="button" title="Clear all filters" aria-label="Clear all filters" style="align-self:flex-start; width:auto; border-radius:999px; padding:0 16px; height:36px; font-size:0.78rem;">Clear filters</button>
+  </div>
+
+
+
+  <aside class="sidebar" aria-label="Source explorer">
+    <section class="panel" id="explore-panel">
+      <div class="panel-header">
+        <h2>Explore</h2>
+        <button class="btn-tour" id="start-tour" type="button" title="Take a virtual tour of the sources currently showing">
+          <span class="btn-tour-icon" aria-hidden="true"></span> Virtual tour
+        </button>
+      </div>
+      <div class="panel-body">
+        <div class="stat-row">
+          <div class="stat"><span class="num mono" id="stat-visible">0</span><span class="label">Showing</span></div>
+          <div class="stat"><span class="num mono" id="stat-total">0</span><span class="label">Total sources</span></div>
+        </div>
+        <canvas id="type-chart" height="120" style="margin-bottom:16px;" aria-label="Chart of resource types among currently visible sources" role="img"></canvas>
+        <ul class="record-list" id="record-list"></ul>
+      </div>
+    </section>
+
+    <section class="panel" id="detail-panel" style="display:none;">
+      <div class="panel-header">
+        <h2 class="visually-hidden">Source detail</h2>
+        <button class="panel-close" id="detail-close" type="button" aria-label="Close detail, return to list"></button>
+      </div>
+      <div class="panel-body" id="detail-body"></div>
+    </section>
+  </aside>
+
+  <div class="timeline-panel">
+    <div class="timeline-track-wrap">
+      <div class="timeline-head">
+        <h3>Chronology</h3>
+        <span class="timeline-range-label mono" id="timeline-label"></span>
+      </div>
+      <div class="timeline-histogram" id="timeline-histogram" aria-hidden="true"></div>
+      <div class="dual-slider" id="dual-slider">
+        <input type="range" class="timeline-slider" id="timeline-min" aria-label="Earliest year filter">
+        <input type="range" class="timeline-slider" id="timeline-max" aria-label="Latest year filter">
+      </div>
+      <p class="timeline-note" id="timeline-note" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <!-- Not aria-modal: the map and topbar deliberately stay interactive
+       during the tour (dragging the map auto-pauses it; theme/about/reset
+       remain reachable), a real focus trap on the whole page would
+       contradict that, so this only traps Tab within its own controls
+       (see js/tour.js), which is what its actual behavior is. -->
+  <div class="tour-panel" id="tour-panel" role="dialog" aria-label="Virtual tour" hidden>
+    <div class="tour-card">
+      <div class="tour-progress-track"><div class="tour-progress-fill" id="tour-progress-fill"></div></div>
+      <div class="tour-card-inner">
+        <button class="icon-btn tour-exit" id="tour-exit" type="button" aria-label="Exit virtual tour"></button>
+        <div class="tour-meta">
+          <span class="tour-counter mono" id="tour-counter"></span>
+          <span class="detail-type-badge" id="tour-type-badge"></span>
+        </div>
+        <h2 id="tour-name"></h2>
+        <div class="detail-period mono" id="tour-period"></div>
+        <div class="detail-location"><span id="tour-location-icon" aria-hidden="true"></span><span id="tour-location-text"></span></div>
+        <div class="narrative-desc tour-narrative">
+          <span class="narrative-label">The story</span>
+          <p class="narrative-text" id="tour-text"></p>
+        </div>
+        <div class="tour-controls">
+          <button class="icon-btn" id="tour-prev" type="button" aria-label="Previous stop"></button>
+          <button class="icon-btn tour-play-btn" id="tour-playpause" type="button" aria-label="Pause tour"></button>
+          <button class="icon-btn" id="tour-next" type="button" aria-label="Next stop"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="about-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="about-modal-title">
+  <div class="modal-card about-card anim-in">
+    <div class="panel-header" style="padding:0 0 12px; margin-bottom:14px;">
+      <h2 id="about-modal-title" style="margin:0;">About this atlas</h2>
+      <button class="panel-close" id="about-modal-close" type="button" aria-label="Close"></button>
+    </div>
+    <div class="about-body">
+      <h3>Where the data comes from</h3>
+      <p>
+        Every source in this atlas was researched and compiled by
+        <a href="https://github.com/dravidmurugavel" target="_blank" rel="noopener noreferrer">Dravid Murugavel</a>
+        from published archaeological and epigraphical sources, including
+        <em>Indian Archaeology: A Review</em>, <em>South Indian Inscriptions</em>,
+        <em>Epigraphia Indica</em>, <em>Corpus Inscriptionum Indicarum</em>,
+        <em>Annual Report on Indian Epigraphy</em>, <em>Ancient India</em>, and
+        other relevant publications. The same statement appears at the foot of
+        every source.
+      </p>
+
+      <h3>How each story is written</h3>
+      <p>
+        The short story shown for each source is put together from that
+        source&rsquo;s own recorded details: its category, title, period and
+        place, followed by the compiler&rsquo;s description word for word. It
+        adds no historical claims of its own. Where a place name is tidied for
+        display, only punctuation and spacing change. The original wording is kept.
+      </p>
+
+      <h3>How locations are placed</h3>
+      <p>
+        The source records give a place in words, not coordinates. Positions
+        were derived in layers, from most to least precise: a curated list of
+        named sites; a postal PIN code matched to an open India Post
+        directory; a manually researched position for sites outside India;
+        and, as a last resort, the centre of the state or province. Each
+        source&rsquo;s precision is shown in its panel, and in how solid or
+        faint its marker looks on the map.
+      </p>
+      <div id="about-stats"></div>
+
+      <h3>Using the map</h3>
+      <ul>
+        <li><strong>Clusters:</strong> select a numbered circle to zoom in and open it up. A cluster inside a cluster opens one level at a time.</li>
+        <li><strong>Several sources at one place:</strong> a small number beside a marker means that many sources share that exact location. Select it and the panel lists them all.</li>
+        <li><strong>Chronology:</strong> drag the handles, or select a bar, to choose a period. The map then shows every matching source.</li>
+        <li><strong>Reset view</strong> returns the map, search, filters and period to how the atlas first opened.</li>
+      </ul>
+
+      <h3>Known limitations</h3>
+      <ul>
+        <li>A small number of sources sit at state level only, because the source text itself does not give a more exact location.</li>
+        <li>Time periods are free text (for example &ldquo;10th century AD&rdquo; or &ldquo;300-400 CE&rdquo;). The chronology uses a best-effort year for ordering and filtering, not a verified date. Sources with no recorded period are hidden while a period is selected.</li>
+        <li>A few source names repeat in the original records. They are kept as recorded rather than renamed.</li>
+      </ul>
+
+      <h3>Credits and licences</h3>
+      <p>
+        The application code and the compiled dataset are released under the
+        <a href="LICENSE" target="_blank" rel="noopener noreferrer">Apache License 2.0</a>
+        (&copy; 2026 Dravid Murugavel). Bundled libraries and fonts keep their
+        own licences, listed in the
+        <a href="https://github.com/dravidmurugavel/atlas-of-ayurveda/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a> file.
+        Map data is &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>
+        contributors, served by <a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a>.
+        How the data was prepared is described in the
+        <a href="https://github.com/dravidmurugavel/atlas-of-ayurveda/blob/main/docs/DATA.md" target="_blank" rel="noopener noreferrer">data notes</a>.
+      </p>
+
+      <h3>Privacy</h3>
+      <p>
+        This site has no accounts or forms and sets no cookies. It keeps one
+        small preference in your browser: whether you have dismissed the
+        marker-accuracy note. Nothing else about you is saved or sent by the
+        atlas itself. Showing the map does request tiles from OpenFreeMap,
+        which, as with any interactive map, means your IP address reaches that
+        service. Fonts are hosted here, so no font provider is contacted.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/maplibre-gl.js?v=4.7.1"></script>
+<script src="vendor/chart.umd.min.js?v=4.4.4"></script>
+<script src="vendor/gsap.min.js?v=3.12.5"></script>
+
+<script type="module" src="js/app.js?v=35"></script>
+</body>
+</html>

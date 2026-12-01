@@ -1,0 +1,9 @@
+{
+  "_comment": "SHA-256 of each vendored file, verified byte-identical to the official npm release (npm pack <package>@<version>) during the security audit. Update ONLY when deliberately upgrading a library: re-download from npm, re-verify, and update version + hash together.",
+  "files": {
+    "vendor/maplibre-gl.js":  { "package": "maplibre-gl", "version": "4.7.1", "npmPath": "dist/maplibre-gl.js",  "sha256": "be9633c4d870e26fb37f1cfe5c5a77181667114003ea16207ac7850d8da8add1" },
+    "vendor/maplibre-gl.css": { "package": "maplibre-gl", "version": "4.7.1", "npmPath": "dist/maplibre-gl.css", "sha256": "576b085fdd9487a65a19215328c1e086c07ce5bf6da09b666b3806d3d008dae9" },
+    "vendor/chart.umd.min.js":{ "package": "chart.js",    "version": "4.4.4", "npmPath": "dist/chart.umd.js",    "sha256": "fed6a739f8d0f0687174de6cd14745fc0fc7809144ab113d22908a26bf0d7fea" },
+    "vendor/gsap.min.js":     { "package": "gsap",        "version": "3.12.5","npmPath": "dist/gsap.min.js",     "sha256": "28033e449a31ebcc396e5be8b13b63152bf03094288fb5867034321927bce087" }
+  }
+}
