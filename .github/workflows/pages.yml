@@ -33,7 +33,7 @@ jobs:
       - run: pip install -r tools/requirements.txt && npm run test:pipeline
       - run: npm run verify-vendor
       - id: pages
-        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Build (GitHub Pages target)
         run: node scripts/build-dist.mjs --target=pages
         env:
